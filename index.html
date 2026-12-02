@@ -1,3 +1,15 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="mobile-web-app-capable" content="yes">
+<!-- Online server address used by default when the page is not served by the game server itself (e.g. on Vercel). -->
+<meta name="unit0-server" content="">
+<style>html,body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
 <title>الفرقة صفر</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1008,7 +1020,7 @@ function resume(){if(state!=='paused')return;state='play';$('pause').hidden=true
 let net=null,netId=0,netWin=25,netRoom='',netMode='ffa',netSize=2,myTeam=0,teamScore=[0,0],board=[],netT=0;const remotes=new Map();
 function netSend(m){if(net&&net.readyState===1)net.send(JSON.stringify(m));}
 function netStatus(s){$('netSt').textContent=s;$('netSt').hidden=!s;}
-function serverURL(){let s=(S.server||'').trim();if(!s){if(/^https?:$/.test(location.protocol))return(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';return null;}
+function serverURL(){const dm=document.querySelector('meta[name="unit0-server"]');let s=(S.server||'').trim()||(dm&&dm.content||'').trim();if(!s){if(/^https?:$/.test(location.protocol))return(location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws';return null;}
   if(/^wss?:\/\//i.test(s))return /\/ws$/.test(s)?s:s.replace(/\/+$/,'')+'/ws';
   const sec=/^https:\/\//i.test(s);s=s.replace(/^https?:\/\//i,'').replace(/\/+$/,'');const local=!sec&&(/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(s)||/:\d+$/.test(s));return(local?'ws://':'wss://')+s+'/ws';}
 function netConnect(cb){let done=false;const fin=r=>{if(!done){done=true;cb(r);}};const url=serverURL();if(!url){fin('fail');return;}
@@ -1350,3 +1362,6 @@ if(/[?&]debug/.test(location.search))window.__u0={get:()=>({state,mode,map:curMa
 buildMap(prog.mode==='online'?'dusk':prog.map);applyStatic();applySettings();setTab('mission');renderMenu();seedMenu();resize();requestAnimationFrame(frame);
 }
 </script>
+
+</body>
+</html>
