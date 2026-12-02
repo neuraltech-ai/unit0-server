@@ -363,7 +363,7 @@ mapd_dusk:['مجمّع معادٍ عند الغروب','Complexe ennemi au crép
 lbl_name:['اسمك','Votre nom','Callsign'],name_ph:['جندي','Soldat','Soldier'],
 lbl_join:['الدخول','Rejoindre','Join'],join_quick:['مباراة سريعة','Partie rapide','Quick match'],join_create:['إنشاء غرفة','Créer un salon','Create room'],join_code:['انضمام برمز','Avec un code','Join by code'],
 lbl_omode:['نوع المباراة','Type de partie','Match type'],omode_ffa:['قتال حر','Mêlée générale','Free-for-all'],omode_tdm:['فريق ضد فريق','Équipe contre équipe','Team vs team'],
-lbl_tsize:['حجم الفريق','Taille d’équipe','Team size'],tsize_2:['2 ضد 2','2 contre 2','2 vs 2'],tsize_4:['4 ضد 4','4 contre 4','4 vs 4'],
+lbl_tsize:['حجم الفريق','Taille d’équipe','Team size'],tsize_1:['1 ضد 1','1 contre 1','1 vs 1'],tsize_2:['2 ضد 2','2 contre 2','2 vs 2'],tsize_4:['4 ضد 4','4 contre 4','4 vs 4'],
 lbl_code:['رمز الغرفة','Code du salon','Room code'],lbl_server:['عنوان الخادم','Adresse du serveur','Server address'],server_ph:['مثال: mygame.onrender.com','ex. : mygame.onrender.com','e.g. mygame.onrender.com'],
 lbl_weapon:['السلاح الأساسي','Arme principale','Primary weapon'],st_dmg:['الضرر','Dégâts','Damage'],st_rate:['سرعة الإطلاق','Cadence','Fire rate'],st_range:['المدى','Portée','Range'],st_mob:['الحركة','Mobilité','Mobility'],
 att_opt:['المنظار','Viseur','Optic'],opt_dot:['نقطة حمراء','Point rouge','Red dot'],opt_x4:['منظار ×4','Lunette ×4','4× scope'],
@@ -1150,7 +1150,7 @@ function renderMenu(){const m=prog.mode;
   const o=prog.on;
   $('jPick').outerHTML=seg('join',[['quick',t('join_quick')],['create',t('join_create')],['code',t('join_code')]],o.join).replace('<div class="seg"','<div class="seg" id="jPick"');
   $('omPick').outerHTML=seg('omode',[['ffa',t('omode_ffa')],['tdm',t('omode_tdm')]],o.mode).replace('<div class="seg"','<div class="seg" id="omPick"');
-  $('tsPick').outerHTML=seg('tsize',[[2,t('tsize_2')],[4,t('tsize_4')]],o.size).replace('<div class="seg"','<div class="seg" id="tsPick"');
+  $('tsPick').outerHTML=seg('tsize',[[1,t('tsize_1')],[2,t('tsize_2')],[4,t('tsize_4')]],o.size).replace('<div class="seg"','<div class="seg" id="tsPick"');
   const byCode=o.join==='code';$('codeL').hidden=$('codeIn').hidden=!byCode;$('omL').hidden=$('omPick').hidden=byCode;$('tsL').hidden=$('tsPick').hidden=byCode||o.mode!=='tdm';
   $('nameIn').value=prog.name||'';$('codeIn').value=o.code||'';
   $('wPick').innerHTML=PRIMS.map(k=>`<button class="wp${k===prog.weapon?' on':''}" data-w="${k}"><svg viewBox="0 0 120 30" fill="currentColor">${WSVG[k]}</svg><b>${t('w_'+k)}</b></button>`).join('');

@@ -55,7 +55,7 @@ export class GameServer {
   makeRoom(mode, size, isPublic) {
     const code = this.makeCode();
     const r = { code, mode, size, isPublic, players: new Map(), ended: false, ts: [0, 0],
-      max: mode === 'tdm' ? size * 2 : FFA_MAX, win: mode === 'tdm' ? (size === 4 ? 40 : 20) : FFA_WIN };
+      max: mode === 'tdm' ? size * 2 : FFA_MAX, win: mode === 'tdm' ? ({ 1: 10, 2: 20, 4: 40 })[size] : FFA_WIN };
     this.rooms.set(code, r);
     return r;
   }
@@ -94,7 +94,7 @@ export class GameServer {
       if (!m || typeof m !== 'object') return;
       if (m.t === 'join' && !me) {
         const mode = m.mode === 'tdm' ? 'tdm' : 'ffa';
-        const size = Number(m.size) === 4 ? 4 : 2;
+        const size = [1, 2, 4].includes(Number(m.size)) ? Number(m.size) : 2;
         if (m.how === 'code') {
           room = this.rooms.get(String(m.code || '').toUpperCase());
           if (!room) { this.send(ws, { t: 'err', code: 'noroom' }); return; }
