@@ -18,7 +18,7 @@ const TEAM_SPAWNS = [[[0, 38], [10, 34], [22, 32], [-12, 38], [-36, 22], [38, 38
 // The game file is a page fragment; give it a full document with a mobile viewport.
 function wrap(html) {
   if (/^\s*<!doctype/i.test(html)) return html;
-  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+  return '<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     '<meta name="theme-color" content="#0b0d10"><meta name="mobile-web-app-capable" content="yes">' +
     '<style>html,body{margin:0}[hidden]{display:none!important}</style></head><body>' + html + '</body></html>';

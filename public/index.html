@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,7 +10,7 @@
 <style>html,body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>الفرقة صفر</title>
+<title>Unit Zero</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&display=swap" rel="stylesheet">
@@ -233,7 +233,7 @@ input{font:16px Changa,system-ui,sans-serif;color:var(--ink)}
 @media(max-width:620px){.wps{grid-template-columns:repeat(3,minmax(0,1fr))}.keys{display:none}.ov{background:rgba(6,8,10,.85)!important}}
 </style>
 
-<div id="app" dir="rtl" lang="ar">
+<div id="app" dir="ltr" lang="en">
   <canvas id="c" tabindex="0"></canvas>
   <div id="vig"></div>
   <div id="nvo" hidden></div>
@@ -705,13 +705,14 @@ function makeSoldier(type){
 function nameTag(txt,col,through){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,10,256,44);g.fillStyle=col||'#ff7b6b';g.font='600 30px Changa, sans-serif';g.textAlign='center';g.direction=LI===0?'rtl':'ltr';g.fillText(String(txt).slice(0,16),128,43);const tx=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:!through,transparent:true}));s.scale.set(1.5,.375,1);s.position.y=2.2;s.renderOrder=20;return s;}
 
 /* ================= state & settings ================= */
-const DEF_SET={lang:'ar',view:'fpp',sens:1,joy:1.25,fov:isTouch?78:72,gfx:isTouch?'med':'high',vol:.85,aim:true,auto:false,inv:false,vib:true,fps:false,lefty:false,server:''};
+const DEF_SET={lang:'en',view:'fpp',sens:1,joy:1.25,fov:isTouch?78:72,gfx:isTouch?'med':'high',vol:.85,aim:true,auto:false,inv:false,vib:true,fps:false,lefty:false,server:''};
 let prog={best:{},weapon:'ar',diff:1,mode:'ops',map:'dusk',squad:1,att:{opt:'dot',muz:'none',mag:'std'},name:'',on:{join:'quick',mode:'ffa',size:2,code:''},set:{}};
 try{Object.assign(prog,JSON.parse(localStorage.getItem('unit0')||'{}'));}catch(e){}
 {const hd=window.claude?.hot?.data;if(hd&&hd.set)Object.assign(prog,hd);}
 if(Array.isArray(prog.best)||typeof prog.best!=='object'||!prog.best)prog.best={};
 prog.set=Object.assign({},DEF_SET,prog.set||{});prog.att=Object.assign({opt:'dot',muz:'none',mag:'std'},prog.att||{});prog.on=Object.assign({join:'quick',mode:'ffa',size:2,code:''},prog.on||{});
-if(!PRIMS.includes(prog.weapon))prog.weapon='ar';if(!MAPS[prog.map])prog.map='dusk';if(!['ops','zombie','online'].includes(prog.mode))prog.mode='ops';if(![1,2,4].includes(prog.squad))prog.squad=1;if(!LANGS.includes(prog.set.lang))prog.set.lang='ar';
+if(!PRIMS.includes(prog.weapon))prog.weapon='ar';if(!MAPS[prog.map])prog.map='dusk';if(!['ops','zombie','online'].includes(prog.mode))prog.mode='ops';if(![1,2,4].includes(prog.squad))prog.squad=1;if(!LANGS.includes(prog.set.lang))prog.set.lang='en';
+if(!(prog.sv>=2)){prog.set.lang='en';prog.sv=2;}
 LI=LANGS.indexOf(prog.set.lang);
 window.claude?.hot?.snapshot?.(()=>prog);
 const save=()=>{try{localStorage.setItem('unit0',JSON.stringify(prog));}catch(e){}};
