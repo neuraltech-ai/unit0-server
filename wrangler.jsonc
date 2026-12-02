@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers config: the game page from ./public plus the online server (Durable Object).
+  "name": "unit0-server",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-01-01",
+  "assets": { "directory": "./public" },
+  "durable_objects": {
+    "bindings": [{ "name": "GAME", "class_name": "GameServer" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameServer"] }]
+}
